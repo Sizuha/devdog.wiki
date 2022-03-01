@@ -641,7 +641,7 @@ func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>)
 
 #### info.plist 설정
 
-[Xcode register url scheme](Xcode_register_url_scheme.png)
+![Xcode register url scheme](https://sizuha.github.io/devdog/images/Xcode_register_url_scheme.png)
 
 ## Tips
 
