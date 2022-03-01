@@ -48,7 +48,7 @@ export PATH=$PATH:추가할PATH
 
 ## Command Line Tools
 
-[Command Line Tools](mac-Command Line Tools) 참조.
+[Command Line Tools](mac-Command-Line-Tools) 참조.
 
 ## 콘솔(터미널)
 
