@@ -574,7 +574,7 @@ if UIApplication.shared.canOpenURL(url) {
 https://qiita.com/tsuruken/items/58d1a5827262e629b03d
 
 **LSApplicationQueriesSchemes**에 사용자 정의 scheme 이름을 추가.<br>
-![Xcode application query scheme](https://github.com/Sizuha/devdog/wiki/inages/Xcode_application_query_scheme.png)
+![Xcode application query scheme](https://github.com/Sizuha/devdog/wiki/images/Xcode_application_query_scheme.png)
 
 ### 호출받는 App
 Applecation Delegates에서 처리하는 경우
