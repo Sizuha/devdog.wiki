@@ -1618,7 +1618,7 @@ ContextCompat.getColor(context, R.color.your_color);
 ```
 
 ## Cloud Messaging (Push)
-FCM: [Firebase Cloud Messaging](/lib/fcm.md) 참조
+FCM: [Firebase Cloud Messaging](Firebase-Cloud-Messaging) 참조
 
 ## Alarm 구현
 
