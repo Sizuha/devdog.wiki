@@ -137,7 +137,7 @@ Use the statusBarManager object on the window scene instead.'
 * https://velog.io/@gwangyonglee/iOS13-StatusBar-Crash-%EC%9D%B4%EC%8A%88-gmk0pc92v3
 * https://freakycoder.com/ios-notes-13-how-to-change-status-bar-color-1431c185e845
 
-이 위키 내에서는, [IOS App 개발(UI)](ios_dev_ui.md#Statusbar) 참조.
+이 위키 내에서는, [iOS App 개발(UI)](iOS-App-개발(UI)#Statusbar) 참조.
 
 ## 빌드 및 배포
 
