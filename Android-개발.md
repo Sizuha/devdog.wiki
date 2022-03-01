@@ -141,7 +141,7 @@ String version = pInfo.versionName;
 
 ## UI
 
-[Android UI 개발](android_ui_dev.md) 참조.
+[Android UI 개발](Android-UI-개발) 참조.
 
 ## IO
 ### Preference
@@ -1716,7 +1716,7 @@ public class UILib {
 
 ## Graphics
 
-[Android Graphics](android_graphics.md) 참조.
+[Android Graphics](Android-Graphics) 참조.
 
 ## Speech Recognizer (音声認識)
 ### Android의 기본UI를 활용한 방법
