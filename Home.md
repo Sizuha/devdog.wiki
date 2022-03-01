@@ -6,7 +6,7 @@
 - [프로그래밍 문제](프로그래밍-문제)
 
 # 언어 및 프레임워크
-- [C/C++](C-C++)
+- [C/C++](C-and-C-plus-plus)
 - [Objective C](Objective-C)
 - [Swift](Swift)
 - [C#](C-Sharp)
