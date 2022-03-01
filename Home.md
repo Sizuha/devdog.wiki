@@ -1,6 +1,6 @@
 # 교육자료
-- [Programming 기본 개념](../Programming-기본-개념)
-- [코딩 기술](../코딩-기술)
+- [Programming 기본 개념](Programming-기본-개념)
+- [코딩 기술](코딩-기술)
 - [Design Patterns](design_patterns.md)
 - [Coding Style](coding_style.md)
 - [프로그래밍 문제](programming_test.md)
