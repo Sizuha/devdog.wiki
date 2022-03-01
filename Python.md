@@ -56,7 +56,7 @@ $ sudo install_name_tool -change libmysqlclient.18.dylib /opt/local/lib/mysql55/
 ```
 
 ## 문법
-[Python 문법](python_syntax.md) 참조
+[Python 문법](Python-문법) 참조
 
 ## 날짜/시간
 date, time, datetime 객체 사용.
