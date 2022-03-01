@@ -46,7 +46,7 @@ fileprivate func checkWritable() -> Bool {
 
 ## SSL証明書ピン留め
 
-[証明書の公開キーのHash値確認](/android/android_security.md#ssl証明書のピン留めpinning)
+[証明書の公開キーのHash値確認](Android-보안#ssl証明書のピン留めpinning)
 
 서버의 SSL인증서에서 공개키 부분을 취득 후, SHA-256으로 해시화시켜서 앱 내에 저장되어 있는 해시값과 비교한다.
 ```swift
