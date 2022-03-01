@@ -69,7 +69,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 2. 프로젝트에서 스토리보드 파일 삭제
 
 3. Info.plist에서 스토리보드 파일연결 제거<br/>
-![Swift-del-storyboard-ios13](Swift-del-storyboard-ios13.png)
+![Swift-del-storyboard-ios13](https://sizuha.github.io/devdog/images/Swift-del-storyboard-ios13.png)
 
 4. SceneDelegate.swift 수정
 ```swift
