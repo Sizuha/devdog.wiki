@@ -497,6 +497,115 @@ public class ApiActivity extends Activity {
 }
 ```
 
+## Speech Recognizer (音声認識)
+### Android의 기본UI를 활용한 방법
+
+```java
+    public final static int API_SPEECH_TO_TEXT = 1000;
+
+    protected void startSpeechToText() {
+        final Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, "en-US");
+        intent.putExtra(RecognizerIntent.EXTRA_PROMPT, message);
+
+        try {
+            startActivityForResult(intent, API_SPEECH_TO_TEXT);
+        }
+        catch (ActivityNotFoundException e) {
+            Toast.makeText(getApplicationContext(),
+                    e.getMessage(),
+                    Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        switch (requestCode) {
+            case API_SPEECH_TO_TEXT:
+                if (resultCode == RESULT_OK && null != data) {
+                    final ArrayList<String> result = data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
+                    // TODO ...
+                }
+                else {
+                    // TODO ...
+                }
+                break;
+        }
+
+        finish();
+    }
+```
+
+### 자체 UI로 구현할 경우
+
+```java
+final Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, "en-US");
+intent.putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, this.getPackageName());
+intent.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true); // onPartialResults 이벤트를 받을 경우
+//intent.putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true);
+
+m_recognizer = SpeechRecognizer.createSpeechRecognizer(a);
+m_recognizer.setRecognitionListener(new RecognitionListener() {
+    @Override
+    public void onReadyForSpeech(Bundle params) {
+        Log.i("recognizer", "onReadyForSpeech");
+    }
+
+    @Override
+    public void onBeginningOfSpeech() {
+        Log.i("recognizer", "onBeginningOfSpeech");
+    }
+
+    @Override
+    public void onRmsChanged(float rmsdB) {
+        //Log.i("recognizer", "onRmsChanged");
+    }
+
+    @Override
+    public void onBufferReceived(byte[] buffer) {
+        Log.i("recognizer", "onBufferReceived");
+    }
+
+    @Override
+    public void onEndOfSpeech() {
+        Log.i("recognizer", "onEndOfSpeech");
+    }
+
+    @Override
+    public void onError(int error) {
+        Log.i("recognizer", "onError=>"+error);
+        // 음성입력이 없을 때 자동으로 종료되는 경우에도 onError 이벤트가 발생한다. [error = 6]
+    }
+
+    @Override
+    public void onResults(Bundle results) {
+        final List<String> recData = results.getStringArrayList(android.speech.SpeechRecognizer.RESULTS_RECOGNITION);
+        if (recData != null) {
+            Log.i("recognizer", "onResults=>"+ recData.get(0));
+        }
+        else {
+            
+        }
+    }
+
+    @Override
+    public void onPartialResults(Bundle partialResults) {
+        final List<String> recData = partialResults.getStringArrayList(android.speech.SpeechRecognizer.RESULTS_RECOGNITION);
+        if (recData != null) {
+            Log.i("slrecognizerib", "onPartialResults=>"+recData.get(0));
+        }
+    }
+
+    @Override
+    public void onEvent(int eventType, Bundle params) {
+        Log.i("recognizer", "onEvent=>"+eventType);
+    }
+});
+m_recognizer.startListening(intent);
+```
 
 ## Stream 
 ### Stream Copy
