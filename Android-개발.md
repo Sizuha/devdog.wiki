@@ -620,6 +620,9 @@ getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 * https://developers.google.com/android/guides/setup
 
 ## 문제 및 해결
+### Pending Indent (Android 12, SDK 31 이상)
+Pending Indent를 생성할 때, _FLAG_IMMUTABLE_ 혹은 _FLAG_MUTABLE_ 플래그가 반드시 지정되어 있어야 함. 일반적으로 FLAG_IMMUTABLE을 지정.
+
 ### Runtime Permissions
 Android 6.0 (Marshmallow, SDK 23) 이상에서는 AndroidManifest.xml 에서 권한을 지정하는 것만으로는 안된다.
 
