@@ -180,3 +180,19 @@ iOS10 이후, **Info.plist**에 접근권한 설정이 필요해 졌는데, App 
 대체로 NSCameraUsageDescription 등이 설정이 안되어 있는 경우일 것이다.
 
 > This app attempts to access privacy-sensitive data without a usage description. The app's Info.plist must contain an NSCameraUsageDescription key with a string value explaining to the user how the app uses this data.
+
+### Archive때 rsync 에러
+```
+sent 29 bytes  received 20 bytes  98.00 bytes/sec
+total size is 0  speedup is 0.00
+rsync error: some files could not be transferred (code 23) at /AppleInternal/Library/BuildRoots/hogehogehogehoge/Library/Caches/com.apple.xbs/Sources/rsync/rsync/main.c(996) [sender=2.6.9]
+Command PhaseScriptExecution failed with a nonzero exit code
+```
+Cocoa Pods쪽 문제. 프로젝트 폴더에서 `/Pods/Target Support Files/{Proj Name}/Pods-{Proj Name}-frameworks.sh` 이 파일을 찾아서 수정.
+```sh
+  if [ -L "${source}" ]; then
+    echo "Symlinked..."
+    #source="$(readlink "${source}")" # 수정전
+    source="$(readlink -f "${source}")" # 수정후
+  fi
+```
