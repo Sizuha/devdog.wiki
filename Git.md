@@ -2,7 +2,7 @@
 ### 서버에 원격 저장소(bare repository) 생성
 원격 저장소 home 디렉토리에서,
 ```
-$ git init --bare <project name>.git
+git init --bare <project name>.git
 ```
 
 ### 저장소로부터 가져오기
@@ -62,20 +62,20 @@ git merge {branch_name}
 #### 붙이기
 
 ```
-$ git tag TAG_NAME 
-$ git push origin TAG_NAME
+git tag TAG_NAME 
+git push origin TAG_NAME
 ``` 
 
 로컬에 있는 태그를 전부 Push
 ```
-$ git push origin --tags
+git push origin --tags
 ```
 
 #### 삭제
 
 ```
-$ git tag -d TAG_NAME 
-$ git push origin :TAG_NAME
+git tag -d TAG_NAME 
+git push origin :TAG_NAME
 ```
 
 ## Tips
@@ -88,9 +88,9 @@ git config color.ui true
 ### .gitignore 바로 적용하기
 
 ```
-$ git rm -r --cached .
-$ git add .
-$ git commit -m"fixed untracked files”
+git rm -r --cached .
+git add .
+git commit -m"fixed untracked files”
 ```
 
 ### Branch 운영
