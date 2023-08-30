@@ -90,7 +90,7 @@ git config color.ui true
 ```
 git rm -r --cached .
 git add .
-git commit -m"fixed untracked files”
+git commit -m"fixed untracked files"
 ```
 
 ### Branch 운영
