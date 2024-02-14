@@ -28,6 +28,9 @@
 | 29 | 10 | Q |
 | 30 | 11 | R |
 | 31 | 12 | S |
+| 32 | 12L | Sv2 |
+| 33 | 13 | Tiramisu |
+| 34 | 14 | Upside Down Cake |
 
 ## 마켓별 상품 링크
 ### Google Play
