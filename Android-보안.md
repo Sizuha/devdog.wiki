@@ -56,7 +56,7 @@ Create a resource file ```xml/network_security_config.xml```:
 
 https://re-engines.com/2018/12/26/safetynet-attestation-api-basic/
 
-Google의 SafetyNet Attestation API를 활용.
+~Google의 SafetyNet Attestation API를 활용.~ Google [Play Integrity API](https://developer.android.com/google/play/integrity/overview?hl=ja)로 변경.
 
 1. [Google API Consoleのライブラリページ](https://console.developers.google.com/apis/library?hl=ja)に移動します。
 
