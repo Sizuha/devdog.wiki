@@ -775,3 +775,39 @@ getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         return result;
     }
 ```
+
+### 라이프 사이클 감시
+
+https://stackoverflow.com/questions/52369540/what-is-lifecycle-observer-and-how-to-use-it-correctly/70808707#70808707
+
+Application의 라이프 사이클 획득.
+```kotlin
+ProcessLifecycleOwner.get().getLifecycle()
+```
+
+감시방법1:
+```kotlin
+lifecycle.addObserver(object: DefaultLifecycleObserver {
+    override fun onResume(owner: LifecycleOwner) {
+        super.onResume(owner)
+        TODO()
+    }
+    override fun onPause(owner: LifecycleOwner) {
+        TODO()
+        super.onPause(owner)
+    }
+})
+```
+
+감시방법2:
+```kotlin
+lifecycle.addObserver(object: LifecycleEventObserver {
+    override fun onStateChanged(source: LifecycleOwner, event: Lifecycle.Event) {
+        when (event) {
+            Lifecycle.Event.ON_RESUME -> TODO()
+            Lifecycle.Event.ON_PAUSE -> TODO()
+            else -> { }
+        }
+    }
+})
+```
