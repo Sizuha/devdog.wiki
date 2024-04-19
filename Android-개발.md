@@ -41,15 +41,6 @@ Android 개발환경에서 자체적으로 정의된 구조를 따라야 함으�
 #### 리소스 파일명 명명 규칙
 단어 사이의 구분은 낙타법이 아닌 밑줄(\_)로 연결한다. 또한 전부 소문자로 쓴다.
 
-##### layout
-
-| 접두어 | 설명 |
-| ---- | --- |
-| activity_ | Activity |
-| fragment_ | Fragment |
-| adapter_ | Adapter |
-| sub_ | Layout 내에서 include 태그로 불려들여지는 서브 레이아웃. |
-
 #### drawable / mipmap
 
 | 접두어 | 설명 |
@@ -72,28 +63,32 @@ Android에서 정의하는 기본 파일명은 다음과 같다.
 ID는 낙타법 표기를 원칙으로 한다.
 
 ##### UI 컨트롤
-접두어를 붙이고 낙타법으로 표기. 예) @+id/textUserName
+접두어를 붙이고 낙타법으로 표기. 예) @+id/tvUserName
 
 | 접두어 | UI 컨트롤 |
 | ---- | -------- |
-| layout | LinearLayout, FrameLayout 등 |
-| scroll | ScrollView |
-| list | ListView, RecyclerView 등 |
-| text | TextView |
-| edit | EditText |
-| btn | Button, ImageButton, 그외 버튼 용도로 사용되는 뷰 |
-| chk | CheckBox, CheckedTextView |
-| radio | RadioButton |
+| ll | LinearLayout |
+| fl | FrameLayout |
+| sv | ScrollView |
+| lv | ListView |
+| rv | RecyclerView |
+| tv | TextView |
+| et | EditText |
+| btn | Button, ImageButton |
+| cb | CheckBox, CheckedTextView |
+| rb | RadioButton |
 | rg | RadioGroup |
-| switch | Switch |
-| spinner | Spinner |
-| prog | ProgressView |
-| web | WebView |
-| img | ImageView |
-| calendar | CalendarView |
-| datePic | DatePicker |
-| timePic | TimePicker |
-| view | View |
+| swi | Switch |
+| spi | Spinner |
+| pv | ProgressView |
+| wb | WebView |
+| iv | ImageView |
+| cal | CalendarView |
+| dp | DatePicker |
+| tp | TimePicker |
+| v | View |
+
+일부 예외를 제외하고, 기본적으로 각 단어의 앞글자로 조합. 한단어의 경우는 앞3글자.
 
 그외 UI 요소들은 클래스 이름의 앞 단어(중복되는 경우 그 다음 단어까지)부분을 소문자로 해서 접두어로 쓴다.
 
