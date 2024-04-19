@@ -411,6 +411,172 @@ public class UILib {
 
 [Android Graphics](Android-Graphics) 참조.
 
+## Google Play Service
+최신 버전 확인
+* https://developers.google.com/android/guides/setup
+
+## 문제 및 해결
+### Pending Indent (Android 12, SDK 31 이상)
+Pending Indent를 생성할 때, _FLAG_IMMUTABLE_ 혹은 _FLAG_MUTABLE_ 플래그가 반드시 지정되어 있어야 함. 일반적으로 FLAG_IMMUTABLE을 지정.
+
+### Runtime Permissions
+Android 6.0 (Marshmallow, SDK 23) 이상에서는 AndroidManifest.xml 에서 권한을 지정하는 것만으로는 안된다.
+
+일부 권한은 Runtime Permission 요청을 통해서 유저로부터 직접 확인을 받아야만 한다.
+```java
+public static final class Permissions {
+    public static final int REQUEST_PERMISSIONS = 777;
+    private static String[] PERMISSIONS = {
+            Manifest.permission.READ_EXTERNAL_STORAGE,
+            Manifest.permission.WRITE_EXTERNAL_STORAGE,
+            Manifest.permission.CAMERA,
+    };
+
+    public static void verifyPermissions(Activity activity) {
+        if (android.os.Build.VERSION.SDK_INT < 23) return;
+
+        boolean is_ok = true;
+        for (String p : PERMISSIONS) {
+            int check_self = ActivityCompat.checkSelfPermission(activity, p);
+            if (check_self != PackageManager.PERMISSION_GRANTED) {
+                is_ok = false;
+            }
+        }
+
+        if (!is_ok) {
+            // We don't have permission so prompt the user
+            ActivityCompat.requestPermissions(
+                    activity,
+                    PERMISSIONS,
+                    REQUEST_PERMISSIONS
+            );
+        }
+    }
+}
+```
+
+권한 요청에 대한 결과는 Activity의 onRequestPermissionsResult 이벤트로 확인 할 수 있다.
+```java
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        if (requestCode == Permissions.REQUEST_PERMISSIONS) {
+            for (int r : grantResults) {
+                if (r != PackageManager.PERMISSION_GRANTED) {
+                    Alert.showError(getContext(), getString(R.string.err_app_permissions), new DialogInterface.OnClickListener() {
+                        @Override
+                        public void onClick(DialogInterface dialogInterface, int i) {
+                            finish();
+                        }
+                    });
+                }
+            }
+        }
+    }
+```
+
+### formatted string을 strings.xml 리소스로 뺄 때의 문제
+http://androidgamepark.blogspot.jp/2013/05/multiple-substitutions-specified-in-non.html
+
+String.format() 등에서 사용하는 형식 문자열(formatted string)을 그대로 xml 리소스로 빼내면 다음과 같은 에러가 발생.
+ Multiple substitutions specified in non-positional format; did you mean to add the formatted="false" attribute? 
+이유는 %문자가 xml에서 사용되는 특수 기호이기 때문. 다음과 같이 처리하자.
+```xml
+<!-- 이것은 에러 -->
+<string name="msg_format_date">%4d年%02d月%02d日</string>
+
+<!-- 이렇게 한다 -->
+<string name="msg_format_date">%1$4d年%2$02d月%3$02d日</string>
+```
+1$, 2$ 등의 의미는 1번째 인자, 2번째 인자, ... 를 의미한다.
+
+### ConnectivityManager.getNetworkInfo() 문제
+
+ICS 버전에서 ConnectivityManager의 getNetworkInfo() 호출이 _null_이 되는 경우가 있다.
+```java
+ConnectivityManager cm = 
+  (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+NetworkInfo ni = cm.getNetworkInfo(ConnectivityManager.TYPE_MOBILE);
+```
+3G 기능이 없는 기기일 때, 위 코드에서 ni는 _null_ 값이 되버린다.<br />
+그러니 반드시 getNetworkInfo()의 반환값이 _null_ 인지 먼저 확인하고 진행할 것.
+
+### MapView 추가할 때
+
+MapActivity에서 super.onCreate()가 먼저 호출된 다음에 MapView가 추가되어야 오류가 발생하지 않는다. 
+
+layout.xml 등으로 MapView를 추가할 때도 setContentView() 호출이 supoer.onCreate() 다음에 되도록 주의.
+
+### Debug Certificate expired
+어느날 프로젝트를 빌드하는데 Debug Certificate expired 오류가 뜬다.
+* 해결: clean project 후 rebuild를 시도. 그래도 저 오류가 뜬다면 debug.keystore 인증기간이 지난 것이다. (인증기간이 1년으로 설정되어 있다) 윈도우라면 Windows '사용자(Users)' 폴더 밑에 .android 라는 폴더에서 debug.keystore 파일을 지워보고 다시 빌드하면 된다.
+
+### 네트워크 스레드 문제 
+Android 3.0 이상에서 **android.os.NetworkOnMainThreadException** 오류를 만났다면, 이것은 메인 스레드에서 네트워크 작업을 수행했기 때문이다. 
+
+3.0부터 안드로이드는 이같은 동작을 오류로 판단하고 강제 종료시킨다.
+
+### 앱 우선순위 높이기
+시스템 자원 부족으로 프로세스 킬이 진행될 때, 조금이라도 오래 살고 싶으면 Service(비록 아무일도 안하더라도)를 이용해서 앱의 우선순위(중요도)를 높여야 한다.
+
+남용하지는 말자. 리소스를 많이 사용하는 게임이나 네비게이션, 영상 처리 등의 앱에서 사용하는게 좋을 듯.
+
+서비스 작성(예시)
+```java
+public class NokillService extends Service {
+  @Override
+  public IBinder onBind(Intent intent) {
+    return null;
+  }
+  
+  @Override
+  public int onStartCommand(Intent intent, int flags, int startId) {
+    setForegroundService();
+    return Service.START_STICKY;
+  }
+  
+  void setForegroundService() {
+    final Intent it = new Intent(this, MainActivity.class);
+    final PendingIntent pi = PendingIntent.getActivity(this, 0, it, 0);
+    
+    Notification noti = new NotificationCompat.Builder(this, "channel_id")
+      .setContentTitle("AppTitle")
+      .setContentText("running...")
+      .setTicker("running...")
+      .setSmallIcon(R.drawable.ic_launcher)
+      .setContentIntent(pi)
+      .build();
+    
+    startForeground(1, noti);
+  }
+}
+```
+
+중요한건, 서비스 내에서 startForeground()를 호출해서 foreground 서비스로 활성화되어야 한다는 것.
+
+foreground 서비스로 등록하기 위해서는 Notification이 필수로 제공되어야 한다.
+
+AndroidManifest.xml 등록
+```xml
+<service android:name="com.xxx.service.NokillService"/>
+```
+
+서비스 호출 및 종료(예시)
+```java
+public void startNokillService() {
+  nokillServ = new Intent(this, NokillService.class);
+  startService(nokillServ);
+}
+
+public void stopNokillService() {
+  if (nokillServ != null)
+    stopService(nokillServ);
+  
+  nokillServ = null;
+}
+```
+
+
+
 ## Tips
 ### Email 형식 검사
 
@@ -608,168 +774,4 @@ getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         }
         return result;
     }
-```
-
-## Google Play Service
-최신 버전 확인
-* https://developers.google.com/android/guides/setup
-
-## 문제 및 해결
-### Pending Indent (Android 12, SDK 31 이상)
-Pending Indent를 생성할 때, _FLAG_IMMUTABLE_ 혹은 _FLAG_MUTABLE_ 플래그가 반드시 지정되어 있어야 함. 일반적으로 FLAG_IMMUTABLE을 지정.
-
-### Runtime Permissions
-Android 6.0 (Marshmallow, SDK 23) 이상에서는 AndroidManifest.xml 에서 권한을 지정하는 것만으로는 안된다.
-
-일부 권한은 Runtime Permission 요청을 통해서 유저로부터 직접 확인을 받아야만 한다.
-```java
-public static final class Permissions {
-    public static final int REQUEST_PERMISSIONS = 777;
-    private static String[] PERMISSIONS = {
-            Manifest.permission.READ_EXTERNAL_STORAGE,
-            Manifest.permission.WRITE_EXTERNAL_STORAGE,
-            Manifest.permission.CAMERA,
-    };
-
-    public static void verifyPermissions(Activity activity) {
-        if (android.os.Build.VERSION.SDK_INT < 23) return;
-
-        boolean is_ok = true;
-        for (String p : PERMISSIONS) {
-            int check_self = ActivityCompat.checkSelfPermission(activity, p);
-            if (check_self != PackageManager.PERMISSION_GRANTED) {
-                is_ok = false;
-            }
-        }
-
-        if (!is_ok) {
-            // We don't have permission so prompt the user
-            ActivityCompat.requestPermissions(
-                    activity,
-                    PERMISSIONS,
-                    REQUEST_PERMISSIONS
-            );
-        }
-    }
-}
-```
-
-권한 요청에 대한 결과는 Activity의 onRequestPermissionsResult 이벤트로 확인 할 수 있다.
-```java
-    @Override
-    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
-        if (requestCode == Permissions.REQUEST_PERMISSIONS) {
-            for (int r : grantResults) {
-                if (r != PackageManager.PERMISSION_GRANTED) {
-                    Alert.showError(getContext(), getString(R.string.err_app_permissions), new DialogInterface.OnClickListener() {
-                        @Override
-                        public void onClick(DialogInterface dialogInterface, int i) {
-                            finish();
-                        }
-                    });
-                }
-            }
-        }
-    }
-```
-
-### formatted string을 strings.xml 리소스로 뺄 때의 문제
-http://androidgamepark.blogspot.jp/2013/05/multiple-substitutions-specified-in-non.html
-
-String.format() 등에서 사용하는 형식 문자열(formatted string)을 그대로 xml 리소스로 빼내면 다음과 같은 에러가 발생.
- Multiple substitutions specified in non-positional format; did you mean to add the formatted="false" attribute? 
-이유는 %문자가 xml에서 사용되는 특수 기호이기 때문. 다음과 같이 처리하자.
-```xml
-<!-- 이것은 에러 -->
-<string name="msg_format_date">%4d年%02d月%02d日</string>
-
-<!-- 이렇게 한다 -->
-<string name="msg_format_date">%1$4d年%2$02d月%3$02d日</string>
-```
-1$, 2$ 등의 의미는 1번째 인자, 2번째 인자, ... 를 의미한다.
-
-### ConnectivityManager.getNetworkInfo() 문제
-
-ICS 버전에서 ConnectivityManager의 getNetworkInfo() 호출이 _null_이 되는 경우가 있다.
-```java
-ConnectivityManager cm = 
-  (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
-NetworkInfo ni = cm.getNetworkInfo(ConnectivityManager.TYPE_MOBILE);
-```
-3G 기능이 없는 기기일 때, 위 코드에서 ni는 _null_ 값이 되버린다.<br />
-그러니 반드시 getNetworkInfo()의 반환값이 _null_ 인지 먼저 확인하고 진행할 것.
-
-### MapView 추가할 때
-
-MapActivity에서 super.onCreate()가 먼저 호출된 다음에 MapView가 추가되어야 오류가 발생하지 않는다. 
-
-layout.xml 등으로 MapView를 추가할 때도 setContentView() 호출이 supoer.onCreate() 다음에 되도록 주의.
-
-### Debug Certificate expired
-어느날 프로젝트를 빌드하는데 Debug Certificate expired 오류가 뜬다.
-* 해결: clean project 후 rebuild를 시도. 그래도 저 오류가 뜬다면 debug.keystore 인증기간이 지난 것이다. (인증기간이 1년으로 설정되어 있다) 윈도우라면 Windows '사용자(Users)' 폴더 밑에 .android 라는 폴더에서 debug.keystore 파일을 지워보고 다시 빌드하면 된다.
-
-### 네트워크 스레드 문제 
-Android 3.0 이상에서 **android.os.NetworkOnMainThreadException** 오류를 만났다면, 이것은 메인 스레드에서 네트워크 작업을 수행했기 때문이다. 
-
-3.0부터 안드로이드는 이같은 동작을 오류로 판단하고 강제 종료시킨다.
-
-### 앱 우선순위 높이기
-시스템 자원 부족으로 프로세스 킬이 진행될 때, 조금이라도 오래 살고 싶으면 Service(비록 아무일도 안하더라도)를 이용해서 앱의 우선순위(중요도)를 높여야 한다.
-
-남용하지는 말자. 리소스를 많이 사용하는 게임이나 네비게이션, 영상 처리 등의 앱에서 사용하는게 좋을 듯.
-
-서비스 작성(예시)
-```java
-public class NokillService extends Service {
-  @Override
-  public IBinder onBind(Intent intent) {
-    return null;
-  }
-  
-  @Override
-  public int onStartCommand(Intent intent, int flags, int startId) {
-    setForegroundService();
-    return Service.START_STICKY;
-  }
-  
-  void setForegroundService() {
-    final Intent it = new Intent(this, MainActivity.class);
-    final PendingIntent pi = PendingIntent.getActivity(this, 0, it, 0);
-    
-    Notification noti = new NotificationCompat.Builder(this, "channel_id")
-      .setContentTitle("AppTitle")
-      .setContentText("running...")
-      .setTicker("running...")
-      .setSmallIcon(R.drawable.ic_launcher)
-      .setContentIntent(pi)
-      .build();
-    
-    startForeground(1, noti);
-  }
-}
-```
-
-중요한건, 서비스 내에서 startForeground()를 호출해서 foreground 서비스로 활성화되어야 한다는 것.
-
-foreground 서비스로 등록하기 위해서는 Notification이 필수로 제공되어야 한다.
-
-AndroidManifest.xml 등록
-```xml
-<service android:name="com.xxx.service.NokillService"/>
-```
-
-서비스 호출 및 종료(예시)
-```java
-public void startNokillService() {
-  nokillServ = new Intent(this, NokillService.class);
-  startService(nokillServ);
-}
-
-public void stopNokillService() {
-  if (nokillServ != null)
-    stopService(nokillServ);
-  
-  nokillServ = null;
-}
 ```
