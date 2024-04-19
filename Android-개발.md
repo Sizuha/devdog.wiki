@@ -780,6 +780,11 @@ getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
 https://stackoverflow.com/questions/52369540/what-is-lifecycle-observer-and-how-to-use-it-correctly/70808707#70808707
 
+imports
+```
+implementation 'androidx.lifecycle:lifecycle-process:X.Y.Z'
+```
+
 Application의 라이프 사이클 획득.
 ```kotlin
 ProcessLifecycleOwner.get().getLifecycle()
