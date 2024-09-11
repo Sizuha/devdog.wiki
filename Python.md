@@ -1,51 +1,55 @@
 ## 설정
 
-### MySQL 지원
+### MySQL 라이브러 설치시 오류
 
-http://sourceforge.net/projects/mysql-python/
-
-```
-tar xfz MySQL-python-x.y.z.tar.gz
-cd MySQL-python-x.y.z
-  
-# edit site.cfg if necessary
- 
-python setup.py build
-sudo python setup.py install # or su first
-```
-
-Mac OS X에서는 다음과 같이 라이브러리 경로를 지정해 줘야한다. (.bash_profile 등에 적용)
-```
-export DYLD_LIBRARY_PATH=/usr/local/mysql/lib:$DYLD_LIBRARY_PATH
-```
-또는 다음과 같이 링크를 만들어 둔다.
-```
-$ sudo ln -s /usr/local/mysql/lib/libmysqlclient.18.dylib /usr/lib/libmysqlclient.18.dylib
-```
- 
-**DYLD_LIBRARY_PATH**를 추가해도, sudo 명령을 쓸때는 이 설정이 무시되면서 아래와 같은 메세지가 나온다. 
-> dyld: DYLD_ environment variables being ignored because main executable (/usr/bin/sudo) is setuid or setgid
-
-그냥 ln 명령으로 링크를 걸어두는게 속편하겠다.
-
-#### virtualenv 환경에서
-
-virtualenv에서는 직접 \_mysql.so 안에서 참조되는 libmysqlclient.18.dylib 경로를 변경해 주는 방법으로 해결했다.
-
-- 참고: http://stackoverflow.com/questions/6383310/python-mysqldb-library-not-loaded-libmysqlclient-18-dylib
+https://stackoverflow.com/questions/76585758/mysqlclient-cannot-install-via-pip-cannot-find-pkg-config-name-in-ubuntu
 
 ```
-$ otool -L /opt/local/lib/mysql55/mysql/libmysql/libmysqlclient.18.dylib
-/opt/local/lib/mysql55/mysql/libmysql/libmysqlclient.18.dylib:
-  libmysqlclient.18.dylib (compatibility version 18.0.0, current version 18.0.0)
-  /usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 169.3.0)
-```
-\_mysql.so에서 libmysqlclient.18.dylib는 경로가 지정되어 있지 않다.
+$ pip3 install mysqlclient
 
-다음 명령으로 경로를 직접 지정.
+Collecting mysqlclient
+  Using cached mysqlclient-2.2.0.tar.gz (89 kB)
+  Installing build dependencies ... done
+  Getting requirements to build wheel ... error
+  error: subprocess-exited-with-error
+
+  × Getting requirements to build wheel did not run successfully.
+  │ exit code: 1
+  ╰─> [25 lines of output]
+      Trying pkg-config --exists mysqlclient
+      Command 'pkg-config --exists mysqlclient' returned non-zero exit status 1.
+      Trying pkg-config --exists mariadb
+      Command 'pkg-config --exists mariadb' returned non-zero exit status 1.
+      Traceback (most recent call last):
+        File "/usr/lib/python3/dist-packages/pip/_vendor/pep517/in_process/_in_process.py", line 363, in <module>
+          main()
+        File "/usr/lib/python3/dist-packages/pip/_vendor/pep517/in_process/_in_process.py", line 345, in main
+          json_out['return_val'] = hook(**hook_input['kwargs'])
+        File "/usr/lib/python3/dist-packages/pip/_vendor/pep517/in_process/_in_process.py", line 130, in get_requires_for_build_wheel
+          return hook(config_settings)
+        File "/usr/lib/python3/dist-packages/setuptools/build_meta.py", line 162, in get_requires_for_build_wheel
+          return self._get_build_requires(
+        File "/usr/lib/python3/dist-packages/setuptools/build_meta.py", line 143, in _get_build_requires
+          self.run_setup()
+        File "/usr/lib/python3/dist-packages/setuptools/build_meta.py", line 158, in run_setup
+          exec(compile(code, __file__, 'exec'), locals())
+        File "setup.py", line 154, in <module>
+          ext_options = get_config_posix(get_options())
+        File "setup.py", line 48, in get_config_posix
+          pkg_name = find_package_name()
+        File "setup.py", line 27, in find_package_name
+          raise Exception(
+      Exception: Can not find valid pkg-config name.
+      Specify MYSQLCLIENT_CFLAGS and MYSQLCLIENT_LDFLAGS env vars manually
+      [end of output]
 ```
-$ sudo install_name_tool -change libmysqlclient.18.dylib /opt/local/lib/mysql55/mysql/libmysqlclient.18.dylib /Users/invite_imac/.virtualenvs/mypython/lib/python2.7/site-packages/_mysql.so
+
+#### 해결법
+
 ```
+$ sudo apt-get install python3-dev default-libmysqlclient-dev build-essential
+```
+실행 후, 다시 설치 시도.
 
 ### 확인
 #### 설치된 Python 경로 확인
