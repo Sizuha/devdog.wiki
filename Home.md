@@ -39,7 +39,7 @@
 - [Apache HTTP Server](Apache-HTTP-Server)
 - [MySQL](MySQL)
 - [grep](grep)
-- [crontab](crontab)
+- [crontab](crontab) : 定期的にバッチ処理を行う
 
 # 개발도구
 - [Visual Studio](Visual-Studio)
