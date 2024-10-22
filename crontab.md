@@ -1,5 +1,3 @@
-# crontab
-
 参照：https://blog.mothule.com/tools/how-to-use-cron
 
 ## コマンドのオプション
