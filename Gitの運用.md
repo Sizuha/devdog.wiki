@@ -23,7 +23,7 @@ GITみたいな、バージョン管理ツールを使う目的
 1. OriginからPULL
    1. Conflictがあれば解決する
 1. OriginへPUSH
-
+   1. 必要な場合、マージも行う
 
 ## 必須のGIT知識
 * CLONE
