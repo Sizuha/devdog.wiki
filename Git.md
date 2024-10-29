@@ -140,3 +140,6 @@ RPROMPT='%{${fg[red]}%}[%~]%{${reset_color}%}'
 ```
 [user]+(master) %                                                                                                 [~/Documents/workspace/android/memo]
 ```
+
+## Git 운영방법
+[Gitの運用](Gitの運用)
