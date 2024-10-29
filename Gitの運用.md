@@ -27,8 +27,8 @@ GITみたいな、バージョン管理ツールを使う目的
 
 ## 必須のGIT知識
 * CLONE
-* PULL / COMMIT / PUSH
-  * CommitとPushの違い
+* PULL / ADD / COMMIT / PUSH
+  * AddとCommit、CommitとPushの違い
 * ブランチ管理：作成、切り替え、マージ
   * マージの時、Conflictの解決法
 * スタッシュ（stash）
