@@ -163,27 +163,7 @@ private final AdvertiseCallback advertiseCallback = new AdvertiseCallback() {
     public void onStartSuccess(AdvertiseSettings settingsInEffect) {}
 
     @Override
-    public void onStartFailure(int errorCode) {
-        switch (errorCode) {
-            case AdvertiseCallback.ADVERTISE_FAILED_DATA_TOO_LARGE:
-                Log.e(TAG, "ADVERTISE_FAILED_DATA_TOO_LARGE");
-                break;
-            case AdvertiseCallback.ADVERTISE_FAILED_TOO_MANY_ADVERTISERS:
-                Log.e(TAG, "ADVERTISE_FAILED_TOO_MANY_ADVERTISERS");
-                break;
-            case AdvertiseCallback.ADVERTISE_FAILED_ALREADY_STARTED:
-                Log.e(TAG, "ADVERTISE_FAILED_ALREADY_STARTED");
-                break;
-            case AdvertiseCallback.ADVERTISE_FAILED_INTERNAL_ERROR:
-                Log.e(TAG, "ADVERTISE_FAILED_INTERNAL_ERROR");
-                break;
-            case AdvertiseCallback.ADVERTISE_FAILED_FEATURE_UNSUPPORTED:
-                Log.e(TAG, "ADVERTISE_FAILED_FEATURE_UNSUPPORTED");
-                break;
-
-            default: break;
-        }
-    }
+    public void onStartFailure(int errorCode) {}
 };
 ```
 
