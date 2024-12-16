@@ -264,29 +264,6 @@ When an asynchronous task is executed, the task goes through 4 steps:
 * Do not call onPreExecute(), onPostExecute(Result), doInBackground(Params...), onProgressUpdate(Progress...) manually.
 * The task can be executed only once (an exception will be thrown if a second execution is attempted.)
 
-## 암호화
-### SHA1
-
-```java
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-
-public class Sha1Hex {
-    public String makeSHA1Hash(String input) throws NoSuchAlgorithmException {
-            MessageDigest md = MessageDigest.getInstance("SHA1");
-            md.reset();
-            byte[] buffer = input.getBytes();
-            md.update(buffer);
-            byte[] digest = md.digest();
-
-            String hexStr = "";
-            for (int i = 0; i < digest.length; i++) {
-                hexStr +=  Integer.toString( ( digest[i] & 0xff ) + 0x100, 16).substring( 1 );
-            }
-            return hexStr;
-    }
-}
-```
 
 ## Reource
 ### 리소스를 참조해 코드에서 텍스트 크기 설정
