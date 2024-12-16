@@ -124,10 +124,6 @@ BOOL openUrl(NSString* url_str)
 요지는 canOpenURL:로 먼저 확인한 다음에, openURL:을 실행하라는 것.
 
 
-### Bluetooth(BLE)
-
-[Bluetooth(BLE)통신 구현](/lib/ble.md) 참조.
-
 ### TCP/IP
 iOS 12부터 지원하는 Network.framework 사용을 권장.
 ```swift
