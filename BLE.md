@@ -5,6 +5,48 @@ Bluetooth Low Energy
   - Characteristic: Peripheralの中のサービス区分。実際、これと送・受信することになる。
 - Central: Peripheralをスキャンする側。複数のPeripheralと接続可能。
 
+## Advertising
+Peripheralが発信する信号、Centralがこの信号を拾う
+
+### Advertise Data
+
+**アドバタイズデータの例**
+| No. | Field | Bytes | 備考 |
+|-----|-------|-------|------|
+|1    | Length|1      |      |
+|     | AD Type|1     |0x01  |
+|     | Flags  |1     |必須  |
+|2    | Length|1      |      |
+|     | AD Type|1     |0x21  |
+|     | Service Data UUID |16| 自由に設定 |
+|     | Service Data |10| 自由に設定 |
+| |**合計**|**31**| |
+
+- アドバタイズデータは**31Bytes**内にすること
+- 各Fieldには*Length*と*AD Type*情報が必要
+- UUIDの場合、16-bit/32-bit/128-bitの3種類がある
+  - UUIDの長さはAD Typeによって決められる
+  - 16-bit/32-bitの短縮型UUIDはBluetooth標準で決められたものを入れる
+- AD Type/UUIDなどの参考資料
+  - https://www.bluetooth.com/specifications/assigned-numbers/
+
+**スキャン応答データの例**
+| No. | Field | Bytes | 備考 |
+|-----|-------|-------|------|
+|1    |Length |1      |      |
+|     |AD Type|1      |0x21  |
+|     | Service Data UUID |16| 自由に設定 |
+|     | Service Data |13| 自由に設定 |
+| |**合計**|**31**| |
+
+### 16-bit/32-bit UUID
+
+Bluetooth用のUUIDの短縮型
+
+- 16-bit: 0000**XXXX**-0000-1000-8000-00805f9b34fb
+- 32-bit: **AAAABBBB**-0000-1000-8000-00805f9b34fb
+
+
 ## Peripheral側の実装
 ### Android
 
@@ -95,9 +137,7 @@ private final BluetoothGattServerCallback gattServerCallback = new BluetoothGatt
 };
 ```
 
-#### Advertising
-Peripheralが発信する信号、Centralがこの信号を拾う
-
+#### アドバタイズ
 ```java
 if (mBluetoothAdapter.isMultipleAdvertisementSupported()) {
     stopAdvertising();
