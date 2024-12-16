@@ -219,13 +219,10 @@ private final ScanCallback scanCallback = new ScanCallback() {
         if (record == null) return;
 
         // アドバタイズの固有のデータを取得する
-        final ParcelUuid sdUuid = adv_service_data_uuid;
-        final byte[] serviceData = record.getServiceData(sdUuid);
+        final byte[] serviceData = record.getServiceData(ADV_SERVICE_DATA_UUID);
 
         // スキャン応答のデータ
-        final byte[] rspData = scan_rsp_service_data_uuid != null
-                ? record.getServiceData(scan_rsp_service_data_uuid)
-                : null;
+        final byte[] rspData = record.getServiceData(SCAN_RSP_SERVICE_DATA_UUID);
 
         final boolean enableConnect;
         if (serviceData != null) {
