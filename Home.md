@@ -60,12 +60,13 @@
 
 # Platform
 - [macOS](macOS)
+- [Linux](Linux)
+  - [Ubuntu](Ubuntu)
 - [Windows](Windows)
 - [Android](Android)
 - [iOS](iOS)
 - [Amazon Web Service](AWS)
 - [Google Cloud Platform](GCP)
-- [Ubuntu](Ubuntu)
 
 # 참고자료
 - [Time Zones](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)
