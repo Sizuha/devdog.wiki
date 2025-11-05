@@ -69,5 +69,5 @@
 # 参考資料
 - [Time Zones](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)
 - [Language Identifiers](http://www.i18nguy.com/unicode/language-identifiers.html)
-- [HTTP 상태 코드](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes)
+- [HTTP status codes](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes)
 - [유니코드 문자표](https://www.unicode.org/charts/)
