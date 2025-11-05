@@ -1,17 +1,19 @@
-# 교육자료
+# 教育資料
 - [Programming 기본 개념](Programming-기본-개념)
 - [코딩 기술](코딩-기술)
 - [Design Patterns](Design-Patterns)
 - [Coding Style](Coding-Style)
 - [프로그래밍 문제](프로그래밍-문제)
 
-# 언어 및 프레임워크
+# Programming Languages & Frameworks
 - [C/C++](C-and-C-plus-plus)
 - [Objective C](Objective-C)
 - [Swift](Swift)
 - [C#](C-Sharp)
 - [Java](Java)
 - [Kotlin (for Android)](Kotlin)
+- [Smalltalk](Smalltalk)
+  - [Squeak](Squeak)
 
 ## Web/Server
 - [HTML/HTML5](HTML)
@@ -24,10 +26,6 @@
 - [Python](Python)
 - [bash](bash)
 
-## 좀 마이너한 것들
-- [Smalltalk](Smalltalk)
-  - [Squeak](Squeak)
-
 # Libraries
 - [curl](curl)
 - [정규표현식](정규표현식)
@@ -37,13 +35,13 @@
 ## Google
 - [FCM: Firebase Cloud Messaging](Firebase-Cloud-Messaging)
 
-## 도구
+## Tools
 - [Apache HTTP Server](Apache-HTTP-Server)
 - [MySQL](MySQL)
 - [grep](grep)
 - [crontab](crontab) : 定期的にバッチ処理を行う
 
-# 개발도구
+# Development Tools
 - [Visual Studio](Visual-Studio)
 - [Xcode](Xcode)
 - [CocoaPods](CocoaPods)
@@ -68,7 +66,7 @@
 - [Amazon Web Service](AWS)
 - [Google Cloud Platform](GCP)
 
-# 참고자료
+# 参考資料
 - [Time Zones](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)
 - [Language Identifiers](http://www.i18nguy.com/unicode/language-identifiers.html)
 - [HTTP 상태 코드](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes)
