@@ -1,56 +1,5 @@
 ## 설정
 
-### MySQL 라이브러 설치시 오류
-
-https://stackoverflow.com/questions/76585758/mysqlclient-cannot-install-via-pip-cannot-find-pkg-config-name-in-ubuntu
-
-```
-$ pip3 install mysqlclient
-
-Collecting mysqlclient
-  Using cached mysqlclient-2.2.0.tar.gz (89 kB)
-  Installing build dependencies ... done
-  Getting requirements to build wheel ... error
-  error: subprocess-exited-with-error
-
-  × Getting requirements to build wheel did not run successfully.
-  │ exit code: 1
-  ╰─> [25 lines of output]
-      Trying pkg-config --exists mysqlclient
-      Command 'pkg-config --exists mysqlclient' returned non-zero exit status 1.
-      Trying pkg-config --exists mariadb
-      Command 'pkg-config --exists mariadb' returned non-zero exit status 1.
-      Traceback (most recent call last):
-        File "/usr/lib/python3/dist-packages/pip/_vendor/pep517/in_process/_in_process.py", line 363, in <module>
-          main()
-        File "/usr/lib/python3/dist-packages/pip/_vendor/pep517/in_process/_in_process.py", line 345, in main
-          json_out['return_val'] = hook(**hook_input['kwargs'])
-        File "/usr/lib/python3/dist-packages/pip/_vendor/pep517/in_process/_in_process.py", line 130, in get_requires_for_build_wheel
-          return hook(config_settings)
-        File "/usr/lib/python3/dist-packages/setuptools/build_meta.py", line 162, in get_requires_for_build_wheel
-          return self._get_build_requires(
-        File "/usr/lib/python3/dist-packages/setuptools/build_meta.py", line 143, in _get_build_requires
-          self.run_setup()
-        File "/usr/lib/python3/dist-packages/setuptools/build_meta.py", line 158, in run_setup
-          exec(compile(code, __file__, 'exec'), locals())
-        File "setup.py", line 154, in <module>
-          ext_options = get_config_posix(get_options())
-        File "setup.py", line 48, in get_config_posix
-          pkg_name = find_package_name()
-        File "setup.py", line 27, in find_package_name
-          raise Exception(
-      Exception: Can not find valid pkg-config name.
-      Specify MYSQLCLIENT_CFLAGS and MYSQLCLIENT_LDFLAGS env vars manually
-      [end of output]
-```
-
-#### 해결법
-
-```
-$ sudo apt-get install python3-dev default-libmysqlclient-dev build-essential
-```
-실행 후, 다시 설치 시도.
-
 ### 확인
 #### 설치된 Python 경로 확인
 
