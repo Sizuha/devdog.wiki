@@ -1,39 +1,12 @@
-## 프로젝트 디렉토리 구조 및 명명 규칙 (예시)
-### Source (java)
-기본 구조
+## Lifecycle
 
-- model
-- ui
-  - 각각의 Activity
-    - adapter
-    - dialog
-    -  fragment
-  - shared
-    - adapter
-    - dialog
-    - fragment
-- lib
+### Activity
+![Activity Lifecycle](https://sizuha.github.io/devdog/images/activity_lifecycle.png)
 
-#### model
-데이터에 대한 추상모델. 주로 DB나 서버 통신으로 교환되는 내용등을 담게 된다.
+### Fragment
+![Fragment Lifecycle](https://sizuha.github.io/devdog/images/fragment-view-lifecycle.png)
 
-#### ui
-실질적인 View역할은 res 디렉토리에 있는 Layout XML이 담당하고 있으므로, 여기서는 View와 Model을 연결하고, User Interface 부분을 구현하는 데 중점을 둔다. 가령 Activity, Fragment, Adapter, Dialog 관련 내용이 여기에 해당한다. 각 Activity 별로 하위 디렉토리를 구성한다.
-
-##### adapter
-ListView 등, Adapter 개념이 들어가 있는 UI 요소들의 Adapter 부분을 정의.
-
-##### dialog
-Android에서 제공하는 기본 형식이 아닌, 커스텀 된 형식의 Dialog UI를 정의.
-
-##### fragment
-Activity 내에서 부분적으로 구현되는 Fragment들을 정의. 필요한 경우 각 Fragment 별로 하위 디렉토리를 구성할 수도 있다.
-
-#### shared 
-App 전반에 걸쳐 공통적으로 사용될 수 있는 UI를 정의.
-
-#### lib 
-UI요소와는 거의 관계없는 독립된 로직을 정의.
+## 명명 규칙 (예시)
 
 ### Resource (res)
 Android 개발환경에서 자체적으로 정의된 구조를 따라야 함으로 특별히 추가할 내용은 없다. 다만, 리소스 디렉토리 내에서 서브 디렉토리 구조를 가지지 못하므로 대체로 xml 파일이름의 접두어로 성격을 구분지어야 할 필요가 있다.
