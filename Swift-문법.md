@@ -881,9 +881,12 @@ class Completion {
 }
 
 class Handler {
+    func doSomething() {}
+
     let a = Completion()
     a.completion { [weak self] _ in
-        ...
+        guard let strongSelf = self else { return }
+        strongSelf.doSomething()
     }
 }
 ```
