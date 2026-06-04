@@ -872,6 +872,22 @@ someFunctionThatTakesAClosure() {
 }
 ```
 
+### weak self (弱参照)
+- 通常の参照（強参照）： オブジェクトを参照している間、プログラムがそのオブジェクトを必要としているとみなし、メモリから削除されません。
+- 弱参照： 参照してはいるものの、「他の誰も使っていなければ（強参照がなくなれば）、自動的に削除されても構わない」という緩い繋がりです。
+```swift
+class Completion {
+    func completion(completion: @escaping () -> Void) { ... }
+}
+
+class Handler {
+    let a = Completion()
+    a.completion { [weak self] _ in
+        ...
+    }
+}
+```
+
 ## Enumerations
 C 계열 언어의 enum과 비슷하지만, 좀 더 복잡하다.
 
