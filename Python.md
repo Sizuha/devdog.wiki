@@ -11,6 +11,63 @@
 ## 문법
 [Python 문법](Python-문법) 참조
 
+## docstring
+
+### reStructuredTextスタイル
+
+```python
+def func(arg1, arg2):
+    """概要
+    
+    詳細説明
+    
+    :param int 引数(arg1)の名前: 引数(arg1)の説明
+    :param 引数(arg2)の名前: 引数(arg2)の説明
+    :type 引数(arg2)の名前: 引数(arg2)の型
+    :return: 戻り値の説明
+    :rtype: 戻り値の型
+    :raises 例外の名前: 例外の定義
+    """
+    value = arg1 + arg2
+    return value
+```
+
+### Googleスタイル
+
+```python
+def func(arg1, arg2):
+    """概要
+
+    詳細説明
+
+    Args:
+        引数(arg1)の名前 (引数(arg1)の型): 引数(arg1)の説明
+        引数(arg2)の名前 (:obj:`引数(arg2)の型`, optional): 引数(arg2)の説明
+
+    Returns:
+        戻り値の型: 戻り値の説明
+
+    Raises:
+        例外の名前: 例外の説明
+
+    Yields:
+        戻り値の型: 戻り値についての説明
+
+    Examples:
+
+        関数の使い方
+
+        >>> func(5, 6)
+        11
+
+    Note:
+        注意事項や注釈など
+
+    """
+    value = arg1 + arg2
+    return value
+```
+
 ## 날짜/시간
 date, time, datetime 객체 사용.
 
